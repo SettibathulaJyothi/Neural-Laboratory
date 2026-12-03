@@ -1,262 +1,336 @@
 
 const $ = (id) => document.getElementById(id);
 
+const homeScreen = $("homeScreen");
+const gameScreen = $("gameScreen");
+const resultScreen = $("resultScreen");
+
+let currentGame = "";
 let score = 0;
-let breathing = false;
-let breathTimer = null;
-let toastTimer = null;
-let requestNumber = 0;
+let totalScore = 0;
+let streak = 0;
+let bestStreak = 0;
+let correct = 0;
+let attempts = 0;
+let round = 1;
+let timeLeft = 30;
+let timerInterval = null;
+let answered = false;
+let lastQuestion = null;
+let gameOver = false;
 
-const jokes = [
-  ["🤖", "Why was the computer cold? It left its Windows open!"],
-  ["🐝", "What do bees use to brush their hair? A honeycomb!"],
-  ["🍌", "Why did the banana go to the doctor? It wasn't peeling well!"],
-  ["📚", "Why was the maths book sad? It had too many problems!"],
-  ["🐸", "What happens when a frog parks illegally? It gets toad away!"],
-  ["🐱", "What is a cat's favourite colour? Purr-ple!"],
-  ["🧀", "What cheese is made backwards? Edam!"],
-  ["🐻", "Why don't bears wear shoes? They have bear feet!"],
-  ["🌽", "Why did the corn get promoted? It was outstanding in its field!"],
-  ["👻", "Why did the ghost go to school? To learn boo-ology!"]
-];
+const games = {
+  pixel: {
+    name: "🌈 PIXEL POP",
+    kicker: "MATCH THE RGB COLOR",
+    questions: [
+      { q: "Find the RED pixel!", visual: "🟥", caption: "R = 255, G = 0, B = 0", answer: "Red", choices: ["Red", "Blue", "Green", "Yellow"] },
+      { q: "Which color is this?", visual: "🟦", caption: "R = 0, G = 0, B = 255", answer: "Blue", choices: ["Green", "Blue", "Purple", "Red"] },
+      { q: "Find the GREEN pixel!", visual: "🟩", caption: "R = 0, G = 255, B = 0", answer: "Green", choices: ["Yellow", "Red", "Green", "Blue"] },
+      { q: "Which color mixes RED + GREEN?", visual: "🟨", caption: "R = 255, G = 255, B = 0", answer: "Yellow", choices: ["Purple", "Yellow", "Blue", "Black"] },
+      { q: "Find the WHITE pixel!", visual: "⬜", caption: "R = 255, G = 255, B = 255", answer: "White", choices: ["Black", "Blue", "White", "Green"] },
+      { q: "Which color has all RGB values at zero?", visual: "⬛", caption: "R = 0, G = 0, B = 0", answer: "Black", choices: ["White", "Black", "Yellow", "Pink"] },
+      { q: "RED + BLUE creates which color?", visual: "🟪", caption: "Mixing light colors", answer: "Magenta", choices: ["Green", "Orange", "Magenta", "Yellow"] },
+      { q: "Find the ORANGE color!", visual: "🟠", caption: "A mix of red and green light", answer: "Orange", choices: ["Orange", "Blue", "White", "Black"] }
+    ]
+  },
 
-const compliments = [
-  "You are a little bundle of brilliant ideas! 💡",
-  "Your effort matters more than perfection. 🌱",
-  "You bring something special to the world. 🌈",
-  "Every expert was once a beginner. Keep going! 🚀",
-  "Your curiosity is your superpower! 🦸",
-  "You are allowed to learn at your own pace. 💖",
-  "Small steps still move you forward. 👣",
-  "Your smile could brighten someone's day! ☀️"
-];
+  fruit: {
+    name: "🍌 FRUIT FRENZY",
+    kicker: "FRUIT VISION CHALLENGE",
+    questions: [
+      { q: "Where does this banana belong?", visual: "🍌", caption: "Bright yellow skin", answer: "Ripe", choices: ["Raw", "Ripe", "Rotten", "Unknown"] },
+      { q: "Sort this fruit!", visual: "🍏", caption: "Green and firm", answer: "Raw", choices: ["Ripe", "Rotten", "Raw", "Unknown"] },
+      { q: "What do you see?", visual: "🍌🟤", caption: "Dark brown spots and damaged skin", answer: "Rotten", choices: ["Raw", "Ripe", "Rotten", "Fresh"] },
+      { q: "Classify this fruit!", visual: "🍎", caption: "Red apple", answer: "Apple", choices: ["Banana", "Apple", "Orange", "Mango"] },
+      { q: "Which fruit is shown?", visual: "🍊", caption: "Round orange citrus fruit", answer: "Orange", choices: ["Apple", "Grape", "Orange", "Banana"] },
+      { q: "Pick the correct fruit!", visual: "🥭", caption: "Tropical fruit", answer: "Mango", choices: ["Mango", "Apple", "Pear", "Grape"] },
+      { q: "A green, unripe banana is usually…", visual: "🍌", caption: "Green peel", answer: "Raw", choices: ["Rotten", "Ripe", "Raw", "Overripe"] },
+      { q: "Which one is a grape?", visual: "🍇", caption: "Small fruits in a bunch", answer: "Grapes", choices: ["Orange", "Grapes", "Apple", "Mango"] }
+    ]
+  },
 
-const challenges = [
-  "Name 3 things that make you smile. 😊",
-  "Stretch your arms like a giant for 10 seconds! 🦒",
-  "Find 3 things around you that are blue. 💙",
-  "Think of your favourite animal and make its sound! 🐒",
-  "Take 3 gentle, comfortable breaths. 🌿",
-  "Give yourself a silent high-five! 🙌",
-  "Think of one kind thing you can do today. 💛",
-  "Make the silliest face you can imagine! 🤪",
-  "Look away from the screen and notice something beautiful. 🌻",
-  "Wiggle your fingers like a tiny dancing octopus! 🐙"
-];
+  cluster: {
+    name: "🦋 CLUSTER CLASH",
+    kicker: "GROUP BY FEATURES",
+    questions: [
+      { q: "Which creature has SIX legs?", visual: "🦋", caption: "Look at the creature's features", answer: "Insect", choices: ["Mammal", "Insect", "Bird", "Fish"] },
+      { q: "Which pair belongs together?", visual: "🐱 🐶", caption: "Group animals with similar features", answer: "Mammals", choices: ["Fish", "Insects", "Mammals", "Reptiles"] },
+      { q: "A snake belongs to which group?", visual: "🐍", caption: "Scaly skin, no legs", answer: "Reptile", choices: ["Bird", "Mammal", "Reptile", "Insect"] },
+      { q: "Which animal has feathers?", visual: "🦜", caption: "Find the matching feature", answer: "Bird", choices: ["Fish", "Bird", "Reptile", "Mammal"] },
+      { q: "Which creature lives underwater and has gills?", visual: "🐟", caption: "Think about its features", answer: "Fish", choices: ["Fish", "Bird", "Mammal", "Insect"] },
+      { q: "Which pair are both insects?", visual: "🐝 🦋", caption: "Find the shared group", answer: "Insects", choices: ["Mammals", "Insects", "Birds", "Fish"] },
+      { q: "Which animal has fur and feeds its babies milk?", visual: "🐈", caption: "Find the animal group", answer: "Mammal", choices: ["Reptile", "Fish", "Mammal", "Insect"] },
+      { q: "Which pair belongs to the bird group?", visual: "🦆 🦜", caption: "Group by shared features", answer: "Birds", choices: ["Birds", "Fish", "Reptiles", "Insects"] }
+    ]
+  },
 
-const moodMessages = {
-  Happy: "Yay! Let that happiness shine. ☀️",
-  Sleepy: "Feeling sleepy is okay. A gentle stretch might help. 🌙",
-  Confused: "It's okay not to know everything. Learning takes time. 🌱",
-  Silly: "Silly mode activated! Keep that playful spark. 🤪",
-  Calm: "Enjoy this peaceful moment. You deserve it. 🌿"
+  weather: {
+    name: "🌦️ WEATHER RUSH",
+    kicker: "PREDICT THE WEATHER",
+    questions: [
+      { q: "Which weather matches this scene?", visual: "☀️ 🏖️", caption: "Bright sunshine and clear skies", answer: "Sunny", choices: ["Rainy", "Cloudy", "Sunny", "Snowy"] },
+      { q: "Predict the weather!", visual: "🌧️ ☔", caption: "Water falling from clouds", answer: "Rainy", choices: ["Sunny", "Rainy", "Windy", "Cloudy"] },
+      { q: "What is covering the sky?", visual: "☁️ ☁️", caption: "The sun is hidden by clouds", answer: "Cloudy", choices: ["Sunny", "Snowy", "Cloudy", "Rainy"] },
+      { q: "Which weather has strong moving air?", visual: "🌬️ 🍃", caption: "Leaves blowing around", answer: "Windy", choices: ["Windy", "Sunny", "Rainy", "Snowy"] },
+      { q: "Which sensor measures temperature?", visual: "🌡️", caption: "It tells us how hot or cold it is", answer: "Temperature", choices: ["Humidity", "Pressure", "Temperature", "Wind speed"] },
+      { q: "Which sensor measures moisture in the air?", visual: "💧", caption: "Water vapour in the atmosphere", answer: "Humidity", choices: ["Humidity", "Pressure", "Temperature", "Light"] },
+      { q: "Which instrument measures air pressure?", visual: "🌍", caption: "A weather measurement", answer: "Barometer", choices: ["Thermometer", "Barometer", "Ruler", "Compass"] },
+      { q: "What can weather AI do?", visual: "🤖 🌦️", caption: "It uses patterns in weather data", answer: "Predict weather", choices: ["Predict weather", "Stop the rain", "Move clouds", "Create sunshine"] }
+    ]
+  },
+
+  face: {
+    name: "👁️ LANDMARK HUNT",
+    kicker: "FIND THE FACE FEATURE",
+    questions: [
+      { q: "Tap the answer for the eye landmark!", visual: "👀", caption: "Face landmark detection", answer: "Eye", choices: ["Ear", "Eye", "Chin", "Neck"] },
+      { q: "Where is the nose?", visual: "👃", caption: "Look at the center of a face", answer: "Nose", choices: ["Nose", "Forehead", "Ear", "Chin"] },
+      { q: "Find the mouth landmark!", visual: "👄", caption: "Below the nose", answer: "Mouth", choices: ["Eye", "Ear", "Mouth", "Hair"] },
+      { q: "Which feature is on the side of the head?", visual: "👂", caption: "A facial feature", answer: "Ear", choices: ["Nose", "Ear", "Mouth", "Chin"] },
+      { q: "Where is the chin?", visual: "🙂", caption: "The lower part of the face", answer: "Bottom of face", choices: ["Top of head", "Bottom of face", "Ear", "Hair"] },
+      { q: "What do facial landmarks mark?", visual: "🔴 👁️ 🔴", caption: "Points on a face", answer: "Face points", choices: ["Weather", "Face points", "Pixels only", "Sound waves"] },
+      { q: "What does a face mesh connect?", visual: "🕸️ 😀", caption: "A network of points", answer: "Landmarks", choices: ["Clouds", "Pixels only", "Landmarks", "Fruit"] },
+      { q: "Which technology can detect facial landmarks?", visual: "📷 🤖", caption: "A computer vision task", answer: "Computer vision", choices: ["Computer vision", "Word processing", "Weather station", "Calculator"] }
+    ]
+  },
+
+  boss: {
+    name: "👾 AI BOSS BATTLE",
+    kicker: "THE ULTIMATE AI CHALLENGE",
+    questions: [
+      { q: "Which AI learns from labelled examples?", visual: "📚 🤖", caption: "Training with known answers", answer: "Supervised learning", choices: ["Clustering", "Supervised learning", "Random guessing", "Drawing"] },
+      { q: "Which AI method groups similar data without labels?", visual: "🟣 🔵 🟣", caption: "Discovering groups in data", answer: "Clustering", choices: ["Clustering", "Typing", "Printing", "Scanning"] },
+      { q: "What is an image made of?", visual: "🖼️ 🔍", caption: "Tiny picture elements", answer: "Pixels", choices: ["Sounds", "Pixels", "Paragraphs", "Wires"] },
+      { q: "What helps an AI model improve?", visual: "🤖 📈", caption: "Learning from examples", answer: "Training data", choices: ["Training data", "Random colors", "A keyboard", "A speaker"] },
+      { q: "Which tool is used for image processing in Python?", visual: "🐍 🖼️", caption: "A popular computer vision library", answer: "OpenCV", choices: ["OpenCV", "Spreadsheet", "Calculator", "Text editor"] },
+      { q: "Which task identifies an object in a picture?", visual: "🐶 📷", caption: "AI examines image patterns", answer: "Image classification", choices: ["Image classification", "Music playing", "Word counting", "Weather measuring"] },
+      { q: "What is a model prediction?", visual: "🧠 💡", caption: "The model's output for an input", answer: "An AI result", choices: ["An AI result", "A power cable", "A photo album", "A screen"] },
+      { q: "What is a common way to evaluate a classifier?", visual: "🎯 📊", caption: "Compare predictions with correct labels", answer: "Check accuracy", choices: ["Change the wallpaper", "Check accuracy", "Turn off the screen", "Add music"] }
+    ]
+  }
 };
 
-function shufflePick(items) {
-  return items[Math.floor(Math.random() * items.length)];
+// Prevent the same question appearing twice in a row.
+function getQuestion() {
+  const pool = games[currentGame].questions;
+  let question;
+
+  do {
+    question = pool[Math.floor(Math.random() * pool.length)];
+  } while (pool.length > 1 && question === lastQuestion);
+
+  lastQuestion = question;
+  return { ...question, choices: [...question.choices].sort(() => Math.random() - 0.5) };
 }
 
-function showToast(message) {
-  $("toast").textContent = message;
-  $("toast").classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2400);
+function shuffle(array) {
+  return [...array].sort(() => Math.random() - 0.5);
 }
 
-// Mood mixer
-document.querySelectorAll(".mood").forEach(button => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".mood").forEach(item => {
-      item.classList.remove("selected");
-    });
+function startGame(gameId) {
+  clearInterval(timerInterval);
 
-    button.classList.add("selected");
-    const mood = button.dataset.mood;
-    $("moodMessage").textContent = moodMessages[mood];
-    showToast(button.dataset.face + " Mood selected: " + mood);
-  });
-});
+  currentGame = gameId;
+  score = 0;
+  streak = 0;
+  bestStreak = 0;
+  correct = 0;
+  attempts = 0;
+  round = 1;
+  timeLeft = 30;
+  gameOver = false;
+  lastQuestion = null;
 
-// Bubble pop game
-function createBubble() {
-  const area = $("bubbleArea");
-  const bubble = document.createElement("button");
-  const size = 34 + Math.random() * 24;
+  homeScreen.classList.add("hidden");
+  resultScreen.classList.add("hidden");
+  gameScreen.classList.remove("hidden");
 
-  bubble.className = "bubble";
-  bubble.type = "button";
-  bubble.textContent = shufflePick(["✨", "💖", "🌟", "🩵", "💜"]);
-  bubble.setAttribute("aria-label", "Pop bubble");
+  $("gameMode").textContent = games[gameId].name;
+  $("timer").textContent = timeLeft;
+  $("timerBar").style.width = "100%";
+  $("gameScore").textContent = score;
+  $("streak").textContent = streak;
+  $("round").textContent = round;
 
-  bubble.style.width = size + "px";
-  bubble.style.height = size + "px";
-  bubble.style.left = Math.random() * Math.max(0, area.clientWidth - size) + "px";
-  bubble.style.top = Math.random() * Math.max(0, area.clientHeight - size) + "px";
-  bubble.style.animationDelay = Math.random() * -2 + "s";
+  showQuestion();
+  timerInterval = setInterval(tick, 1000);
+}
 
-  bubble.addEventListener("click", () => {
-    if (bubble.classList.contains("pop")) return;
+function showQuestion() {
+  if (gameOver) return;
 
-    bubble.classList.add("pop");
-    score++;
-    $("score").textContent = score;
+  answered = false;
+  const q = getQuestion();
 
-    if (score % 10 === 0) {
-      showToast("Amazing! " + score + " bubbles popped! 🎉");
+  $("challengeKicker").textContent = games[currentGame].kicker;
+  $("question").textContent = q.q;
+
+  const visual = $("visual");
+  visual.innerHTML = "";
+
+  const emoji = document.createElement("div");
+  emoji.className = "big-emoji";
+  emoji.textContent = q.visual;
+  visual.appendChild(emoji);
+
+  const caption = document.createElement("div");
+  caption.className = "visual-caption";
+  caption.textContent = q.caption;
+  visual.appendChild(caption);
+
+  $("feedback").textContent = "";
+  $("feedback").className = "feedback";
+  $("nextBtn").classList.add("hidden");
+
+  const answers = $("answers");
+  answers.innerHTML = "";
+
+  shuffle(q.choices).forEach(choice => {
+    const btn = document.createElement("button");
+    btn.className = "answer-btn";
+
+    // RGB color game gets color swatches.
+    if (currentGame === "pixel") {
+      const colors = {
+        Red: "#ff3030", Blue: "#287bff", Green: "#20d980",
+        Yellow: "#ffe44b", White: "#ffffff", Black: "#111111",
+        Magenta: "#ff3bdb", Orange: "#ff8c24",
+        Purple: "#9c58ed", Pink: "#ff79cb"
+      };
+
+      btn.classList.add("color-answer");
+
+      const dot = document.createElement("span");
+      dot.className = "color-dot";
+      dot.style.background = colors[choice] || "#777";
+
+      const label = document.createElement("span");
+      label.textContent = choice;
+
+      btn.append(dot, label);
+    } else {
+      btn.textContent = choice;
     }
 
-    setTimeout(() => bubble.remove(), 250);
-  });
-
-  area.appendChild(bubble);
-}
-
-$("bubbleBtn").addEventListener("click", () => {
-  const area = $("bubbleArea");
-  const existing = area.querySelectorAll(".bubble").length;
-  const count = Math.min(12, 30 - existing);
-
-  if (count <= 0) {
-    showToast("Pop some bubbles to make room! 🫧");
-    return;
-  }
-
-  area.querySelector(".bubble-hint")?.remove();
-
-  for (let i = 0; i < count; i++) createBubble();
-});
-
-$("clearBtn").addEventListener("click", () => {
-  $("bubbleArea").querySelectorAll(".bubble").forEach(b => b.remove());
-  const hint = document.createElement("span");
-  hint.className = "bubble-hint";
-  hint.textContent = "Tap the bubbles!";
-  $("bubbleArea").appendChild(hint);
-  showToast("Fresh start! Make more bubbles. 🫧");
-});
-
-// Breathing activity
-function stopBreathing() {
-  breathing = false;
-  clearTimeout(breathTimer);
-  breathTimer = null;
-  $("breathCircle").classList.remove("active");
-  $("breathText").textContent = "Ready?";
-  $("breathHint").textContent = "Take a break whenever you need one.";
-  $("breathBtn").textContent = "Start Breathing 🌿";
-}
-
-function runBreathPhase(phase, seconds, next) {
-  if (!breathing) return;
-
-  $("breathText").textContent = phase;
-  $("breathHint").textContent = phase === "Breathe in"
-    ? "Gently breathe in, if comfortable."
-    : phase === "Breathe out"
-      ? "Slowly breathe out, without forcing it."
-      : "Relax your shoulders and jaw.";
-
-  breathTimer = setTimeout(() => {
-    if (!breathing) return;
-    next();
-  }, seconds * 1000);
-}
-
-function breathCycle() {
-  runBreathPhase("Breathe in", 3, () => {
-    runBreathPhase("Breathe out", 4, () => {
-      runBreathPhase("Relax", 1, breathCycle);
-    });
+    btn.addEventListener("click", () => checkAnswer(choice, q.answer, btn));
+    answers.appendChild(btn);
   });
 }
 
-$("breathBtn").addEventListener("click", () => {
-  if (breathing) {
-    stopBreathing();
-    showToast("Nice work taking a little pause! 🌸");
-    return;
+function checkAnswer(choice, answer, selectedButton) {
+  if (answered || gameOver) return;
+  answered = true;
+  attempts++;
+
+  const buttons = [...$("answers").querySelectorAll("button")];
+
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    const text = btn.textContent.trim();
+    if (text === answer) btn.classList.add("correct");
+  });
+
+  if (choice === answer) {
+    correct++;
+    streak++;
+    bestStreak = Math.max(bestStreak, streak);
+
+    const points = 10 + Math.min((streak - 1) * 2, 10);
+    score += points;
+    totalScore += points;
+
+    $("feedback").textContent =
+      `🎉 CORRECT! +${points} POINTS`;
+    $("feedback").className = "feedback good";
+
+    selectedButton.classList.add("correct");
+  } else {
+    streak = 0;
+    selectedButton.classList.add("wrong");
+    $("feedback").textContent = `😅 NOT QUITE! Answer: ${answer}`;
+    $("feedback").className = "feedback bad";
   }
 
-  breathing = true;
-  $("breathCircle").classList.add("active");
-  $("breathBtn").textContent = "Finish Session ✨";
-  breathCycle();
-});
+  $("gameScore").textContent = score;
+  $("streak").textContent = streak;
+  $("totalScore").textContent = totalScore;
+  $("topStreak").textContent = bestStreak;
 
-// Joke generator: use Python when available, otherwise use local jokes.
-async function getCheer(kind) {
-  const number = ++requestNumber;
-
-  try {
-    const response = await fetch("/api/cheer?kind=" + encodeURIComponent(kind));
-
-    if (!response.ok) throw new Error("Backend unavailable");
-
-    const data = await response.json();
-    if (number !== requestNumber) return null;
-    return data;
-  } catch {
-    if (kind === "joke") {
-      const [emoji, text] = shufflePick(jokes);
-      return { emoji, text, source: "Happy Brain Lab" };
-    }
-
-    return {
-      text: shufflePick(compliments),
-      source: "Happy Brain Lab"
-    };
-  }
+  $("nextBtn").classList.remove("hidden");
 }
 
-$("jokeBtn").addEventListener("click", async () => {
-  $("jokeBtn").disabled = true;
-  $("jokeText").textContent = "Finding a super-silly joke... 🤔";
+function tick() {
+  if (gameOver) return;
 
-  const data = await getCheer("joke");
+  timeLeft--;
+  $("timer").textContent = timeLeft;
+  $("timerBar").style.width = `${Math.max(0, timeLeft / 30 * 100)}%`;
 
-  if (data) {
-    $("jokeEmoji").textContent = data.emoji || "😂";
-    $("jokeText").textContent = data.text;
-    $("jokeSource").textContent = data.source || "Happy Brain Lab";
+  if (timeLeft <= 0) endGame();
+}
+
+function nextQuestion() {
+  if (gameOver) return;
+  round++;
+  $("round").textContent = round;
+  showQuestion();
+}
+
+function endGame() {
+  gameOver = true;
+  clearInterval(timerInterval);
+
+  gameScreen.classList.add("hidden");
+  resultScreen.classList.remove("hidden");
+
+  $("finalScore").textContent = score;
+  $("correctCount").textContent = correct;
+  $("bestStreak").textContent = bestStreak;
+  $("questionsCount").textContent = attempts;
+
+  const accuracy = attempts ? Math.round(correct / attempts * 100) : 0;
+
+  if (accuracy >= 85) {
+    $("resultTitle").textContent = "AI ARCADE LEGEND!";
+    $("resultMessage").textContent = "🔥 Incredible! You smashed the challenge!";
+  } else if (accuracy >= 55) {
+    $("resultTitle").textContent = "SUPER PLAYER!";
+    $("resultMessage").textContent = "⚡ Great run! Ready to beat your score?";
+  } else {
+    $("resultTitle").textContent = "LEVEL UP TIME!";
+    $("resultMessage").textContent = "🚀 One more round. You can beat your score!";
   }
 
-  $("jokeBtn").disabled = false;
+  $("againBtn").textContent = "🔁 PLAY AGAIN";
+}
+
+function goHome() {
+  clearInterval(timerInterval);
+  gameOver = true;
+  gameScreen.classList.add("hidden");
+  resultScreen.classList.add("hidden");
+  homeScreen.classList.remove("hidden");
+}
+
+// Game menu
+document.querySelectorAll(".game-card").forEach(card => {
+  card.addEventListener("click", () => startGame(card.dataset.game));
 });
 
-$("complimentBtn").addEventListener("click", async () => {
-  $("compliment").textContent = "Loading good vibes... ✨";
-
-  const data = await getCheer("compliment");
-  if (data) $("compliment").textContent = data.text;
+$("nextBtn").addEventListener("click", nextQuestion);
+$("backBtn").addEventListener("click", goHome);
+$("homeBtn").addEventListener("click", (event) => {
+  event.preventDefault();
+  goHome();
 });
+$("menuBtn").addEventListener("click", goHome);
+$("againBtn").addEventListener("click", () => startGame(currentGame));
 
-// Surprise button
-$("surpriseBtn").addEventListener("click", () => {
-  const actions = [
-    () => {
-      $("bubbleBtn").click();
-      $("bubbleArea").scrollIntoView({ behavior: "smooth", block: "center" });
-    },
-    () => $("jokeBtn").click(),
-    () => $("complimentBtn").click(),
-    () => {
-      $("challengeText").textContent = shufflePick(challenges);
-      $("challengeText").scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  ];
-
-  shufflePick(actions)();
-  showToast("Surprise! Your happy moment is here! 🎁");
+// Keyboard support: press Enter to advance after answering.
+document.addEventListener("keydown", event => {
+  if (event.key === "Enter" && answered && !gameOver &&
+      !gameScreen.classList.contains("hidden")) {
+    nextQuestion();
+  }
 });
-
-// Mini challenge
-$("challengeBtn").addEventListener("click", () => {
-  $("challengeText").textContent = shufflePick(challenges);
-});
-
-// Keyboard and reduced-motion friendly interaction.
-// Clean up the repeating timer when the page is hidden.
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden && breathing) stopBreathing();
-});
-    

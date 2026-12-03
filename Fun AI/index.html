@@ -4,115 +4,145 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Happy Brain Lab | Student Fun Zone</title>
+  <title>AI JOGO - Play. Learn. Win.</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="topbar">
-    <div class="logo">🧠</div>
-    <div>
-      <h1>Happy Brain Lab</h1>
-      <p>Your little break from big lessons!</p>
+    <a class="brand" href="#" id="homeBtn">
+      <span class="brand-icon">🎮</span>
+      <span>AI <b>JOGO</b></span>
+    </a>
+    <div class="top-stats">
+      <span>⭐ <b id="totalScore">0</b></span>
+      <span>🔥 <b id="topStreak">0</b></span>
     </div>
-    <div class="top-emoji">🌈 ✨ 🦋</div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="hero-text">
-        <span class="tag">WELCOME TO YOUR HAPPY PLACE</span>
-        <h2>Hey, Superstar! <span id="wave">👋</span></h2>
-        <p>Take a tiny break. Play a little. Smile a lot!</p>
-        <button id="surpriseBtn" class="primary-btn">Surprise Me! 🎁</button>
+    <section id="homeScreen">
+      <div class="hero">
+        <div class="hero-tag">⚡ THE ULTIMATE AI GAME ZONE</div>
+        <h1>PLAY IT.<br><span>CRACK IT.</span><br>WIN IT!</h1>
+        <p>Six mini-games. One arcade. How high can you score?</p>
+        <div class="hero-decoration">🧠 ✨ 🤖</div>
       </div>
-      <div class="hero-art" aria-label="Happy cartoon sun">🌞</div>
-    </section>
 
-    <section class="mood-section">
-      <h2>💖 How is your brain feeling?</h2>
-      <p>Every feeling is okay. Pick the face that matches your mood.</p>
-      <div class="moods">
-        <button class="mood" data-mood="Happy" data-face="😄">😄<span>Happy</span></button>
-        <button class="mood" data-mood="Sleepy" data-face="😴">😴<span>Sleepy</span></button>
-        <button class="mood" data-mood="Confused" data-face="🤔">🤔<span>Confused</span></button>
-        <button class="mood" data-mood="Silly" data-face="🤪">🤪<span>Silly</span></button>
-        <button class="mood" data-mood="Calm" data-face="😌">😌<span>Calm</span></button>
+      <div class="section-heading">
+        <div>
+          <h2>Choose your game</h2>
+          <p>Pick a challenge and start playing!</p>
+        </div>
+        <span class="live-pill">● ARCADE LIVE</span>
       </div>
-      <p id="moodMessage" class="message" aria-live="polite">
-        Your feelings are welcome here! 💕
-      </p>
-    </section>
 
-    <section class="games">
-      <article class="game-card bubble-card">
-        <div class="card-icon">🫧</div>
-        <h2>Bubble Pop Party</h2>
-        <p>Pop as many bubbles as you can. Ready, pop star?</p>
-        <div class="score">Bubbles popped: <strong id="score">0</strong></div>
-        <div id="bubbleArea" class="bubble-area">
-          <span class="bubble-hint">Tap the bubbles!</span>
-        </div>
-        <button id="bubbleBtn" class="primary-btn">Make Bubbles! 🫧</button>
-        <button id="clearBtn" class="soft-btn">Clear Area</button>
-      </article>
+      <div class="game-grid">
+        <button class="game-card pixel" data-game="pixel">
+          <span class="game-emoji">🌈</span>
+          <span class="game-number">GAME 01</span>
+          <strong>PIXEL POP</strong>
+          <span class="game-description">Find the matching RGB color!</span>
+          <span class="play-label">PLAY NOW ↗</span>
+        </button>
 
-      <article class="game-card calm-card">
-        <div class="card-icon">🌸</div>
-        <h2>Calm Corner</h2>
-        <p>Give your brain a peaceful little moment.</p>
-        <div id="breathCircle" class="breath-circle">
-          <span id="breathText">Ready?</span>
-        </div>
-        <p id="breathHint">Sit comfortably and follow the circle.</p>
-        <button id="breathBtn" class="primary-btn">Start Breathing 🌿</button>
-      </article>
+        <button class="game-card fruit" data-game="fruit">
+          <span class="game-emoji">🍌</span>
+          <span class="game-number">GAME 02</span>
+          <strong>FRUIT FRENZY</strong>
+          <span class="game-description">Sort fruit like a vision AI!</span>
+          <span class="play-label">PLAY NOW ↗</span>
+        </button>
 
-      <article class="game-card joke-card">
-        <div class="card-icon">😂</div>
-        <h2>Giggle Generator</h2>
-        <p>Warning: extremely silly jokes ahead!</p>
-        <div class="joke-box">
-          <div id="jokeEmoji">🤓</div>
-          <p id="jokeText" aria-live="polite">
-            Why did the student eat their homework? Just kidding... let's find out!
-          </p>
-        </div>
-        <button id="jokeBtn" class="primary-btn">Tell Me a Joke! 🤣</button>
-        <p id="jokeSource" class="tiny-note">Powered by Happy Brain Lab</p>
-      </article>
+        <button class="game-card cluster" data-game="cluster">
+          <span class="game-emoji">🦋</span>
+          <span class="game-number">GAME 03</span>
+          <strong>CLUSTER CLASH</strong>
+          <span class="game-description">Group creatures by features!</span>
+          <span class="play-label">PLAY NOW ↗</span>
+        </button>
 
-      <article class="game-card compliment-card">
-        <div class="card-icon">⭐</div>
-        <h2>Compliment Machine</h2>
-        <p>Because you deserve some good vibes.</p>
-        <div id="compliment" class="compliment">
-          You are one of a kind! 💛
-        </div>
-        <button id="complimentBtn" class="primary-btn">Boost My Mood ✨</button>
-      </article>
-    </section>
+        <button class="game-card weather" data-game="weather">
+          <span class="game-emoji">🌦️</span>
+          <span class="game-number">GAME 04</span>
+          <strong>WEATHER RUSH</strong>
+          <span class="game-description">Predict the weather!</span>
+          <span class="play-label">PLAY NOW ↗</span>
+        </button>
 
-    <section class="challenge">
-      <div>
-        <span class="tag">MINI CHALLENGE</span>
-        <h2>🎯 Your 30-Second Happy Challenge</h2>
-        <p id="challengeText">Can you name 3 things that make you smile?</p>
+        <button class="game-card face" data-game="face">
+          <span class="game-emoji">👁️</span>
+          <span class="game-number">GAME 05</span>
+          <strong>LANDMARK HUNT</strong>
+          <span class="game-description">Hunt for facial landmarks!</span>
+          <span class="play-label">PLAY NOW ↗</span>
+        </button>
+
+        <button class="game-card boss" data-game="boss">
+          <span class="game-emoji">👾</span>
+          <span class="game-number">GAME 06</span>
+          <strong>AI BOSS BATTLE</strong>
+          <span class="game-description">Face the ultimate AI quiz!</span>
+          <span class="play-label">PLAY NOW ↗</span>
+        </button>
       </div>
-      <button id="challengeBtn" class="primary-btn">New Challenge 🔄</button>
+
+      <div class="arcade-footer">
+        <span>🎯 30-SECOND CHALLENGES</span>
+        <span>⚡ QUICK THINKING</span>
+        <span>🏆 BEAT YOUR BEST</span>
+      </div>
     </section>
 
-    <section class="final-note">
-      <div>🌻</div>
-      <h2>Remember, superstar!</h2>
-      <p>You don't have to be perfect. Take breaks, ask for help, and keep growing at your own pace.</p>
-      <span>Made with 💖 for curious minds</span>
+    <section id="gameScreen" class="hidden">
+      <div class="game-top">
+        <button class="back-btn" id="backBtn">← ARCADE</button>
+        <span class="game-mode" id="gameMode">PIXEL POP</span>
+        <div class="timer-box">⏱ <span id="timer">30</span>s</div>
+      </div>
+
+      <div class="progress-track">
+        <div id="timerBar"></div>
+      </div>
+
+      <div class="score-strip">
+        <div>⭐ SCORE <b id="gameScore">0</b></div>
+        <div>🔥 STREAK <b id="streak">0</b></div>
+        <div>🎯 ROUND <b id="round">1</b></div>
+      </div>
+
+      <div class="challenge-card">
+        <div class="challenge-kicker" id="challengeKicker">YOUR CHALLENGE</div>
+        <h2 id="question">Ready?</h2>
+        <div id="visual" class="visual"></div>
+        <div id="answers" class="answers"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <button id="nextBtn" class="next-btn hidden">NEXT CHALLENGE →</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="hidden">
+      <div class="result-card">
+        <div class="trophy">🏆</div>
+        <div class="hero-tag">CHALLENGE COMPLETE</div>
+        <h1 id="resultTitle">ARCADE CHAMP!</h1>
+        <p id="resultMessage">Amazing playing!</p>
+        <div class="final-score">
+          <span>YOUR SCORE</span>
+          <strong id="finalScore">0</strong>
+          <span>POINTS</span>
+        </div>
+        <div class="result-stats">
+          <div><strong id="correctCount">0</strong><span>Correct</span></div>
+          <div><strong id="bestStreak">0</strong><span>Best streak</span></div>
+          <div><strong id="questionsCount">0</strong><span>Attempts</span></div>
+        </div>
+        <button class="primary-btn" id="againBtn">🔁 PLAY AGAIN</button>
+        <button class="secondary-btn" id="menuBtn">🏠 BACK TO ARCADE</button>
+      </div>
     </section>
   </main>
 
-  <footer>HAPPY BRAIN LAB · PLAY • BREATHE • SMILE</footer>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
+  <div id="toast" class="toast hidden"></div>
   <script src="script.js"></script>
 </body>
 </html>
