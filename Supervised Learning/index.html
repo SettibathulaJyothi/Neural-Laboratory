@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervised Learning | AI Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">
+        <span class="brand-icon">✳</span>
+        <div>
+            <h2>AI LABORATORY</h2>
+            <small>LEARN • EXPLORE • EXPERIMENT</small>
+        </div>
+    </div>
+    <div class="top-right">
+        <span class="live-dot"></span>
+        Interactive Learning Lab
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="hero-text">
+            <span class="eyebrow">MACHINE LEARNING / CHAPTER 01</span>
+            <h1>Supervised <span>Learning</span></h1>
+            <p>
+                Teach a computer using labelled examples.
+                Let it learn patterns and predict the correct
+                output for new data.
+            </p>
+            <div class="hero-tags">
+                <span>01 Input</span>
+                <span>02 Training</span>
+                <span>03 Prediction</span>
+            </div>
+        </div>
+        <div class="hero-art">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="brain">🧠</div>
+            <span class="float-tag tag-one">INPUT</span>
+            <span class="float-tag tag-two">OUTPUT</span>
+            <span class="float-tag tag-three">AI MODEL</span>
+        </div>
+    </section>
+
+    <section class="concept-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">THE BASIC IDEA</span>
+                <h2>How does it work?</h2>
+            </div>
+            <span class="section-number">01 / CONCEPT</span>
+        </div>
+
+        <p class="intro">
+            In supervised learning, a model is trained using a
+            labelled dataset. Each input is paired with its
+            correct output label. The model learns the relationship
+            between them and uses it to make predictions.
+        </p>
+
+        <div class="flow">
+            <div class="flow-card">
+                <div class="flow-icon">📷</div>
+                <h3>Input Data</h3>
+                <p>An image or other information is given to the model.</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-card">
+                <div class="flow-icon">🏷️</div>
+                <h3>Correct Label</h3>
+                <p>Each training example has a known answer.</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-card">
+                <div class="flow-icon">🧠</div>
+                <h3>Learning</h3>
+                <p>The model learns patterns from the examples.</p>
+            </div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-card">
+                <div class="flow-icon">🎯</div>
+                <h3>Prediction</h3>
+                <p>The model predicts labels for new inputs.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="example-section">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">VISUAL EXAMPLE</span>
+                <h2>Boy playing with a ball</h2>
+            </div>
+            <span class="section-number">02 / EXAMPLE</span>
+        </div>
+
+        <p class="intro">
+            Look at how an image is connected to its features
+            and the correct output label.
+        </p>
+
+        <div class="visual-example">
+            <div class="visual-card">
+                <span class="visual-label">INPUT IMAGE</span>
+                <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=700"
+                     alt="Football players on a field">
+                <h3>Original Image</h3>
+                <p>The computer receives an image as input.</p>
+            </div>
+
+            <div class="visual-card">
+                <span class="visual-label">IMAGE FEATURES</span>
+                <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?w=700"
+                     alt="Football activity">
+                <div class="feature-pills">
+                    <span>Person</span>
+                    <span>⚽ Ball</span>
+                    <span>Outdoor</span>
+                </div>
+                <p>Important features are identified.</p>
+            </div>
+
+            <div class="visual-card output-card">
+                <span class="visual-label">OUTPUT LABEL</span>
+                <div class="output-symbol">✓</div>
+                <h3>Boy playing with a ball</h3>
+                <p>The correct label associated with the image.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="lab-section" id="lab">
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR EXPERIMENT STARTS HERE</span>
+                <h2>Supervised Learning Playground</h2>
+            </div>
+            <span class="lab-status">● LAB OPEN</span>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" data-tab="dataset">01 Dataset</button>
+            <button class="tab" data-tab="training">02 Train Model</button>
+            <button class="tab" data-tab="prediction">03 Predict</button>
+        </div>
+
+        <!-- DATASET -->
+        <div class="tab-panel active" id="dataset">
+
+            <div class="panel-heading">
+                <div>
+                    <h3>Build your labelled dataset</h3>
+                    <p>Every image needs a correct output label.</p>
+                </div>
+                <span class="counter" id="imageCount">04 IMAGES</span>
+            </div>
+
+            <div class="dataset-grid" id="datasetGrid"></div>
+
+            <div class="upload-area">
+                <div class="upload-icon">＋</div>
+                <div>
+                    <h3>Add your own image</h3>
+                    <p>Upload an image and assign its features and label.</p>
+                </div>
+                <label class="upload-button" for="imageUpload">
+                    Upload Image
+                </label>
+                <input type="file" id="imageUpload" accept="image/*" hidden>
+            </div>
+
+            <div id="uploadEditor" class="upload-editor hidden">
+                <h3>Label your uploaded image</h3>
+                <img id="uploadedPreview" alt="Uploaded image preview">
+                <div class="feature-options" id="uploadFeatures">
+                    <label><input type="checkbox" value="person"> Person</label>
+                    <label><input type="checkbox" value="ball"> Ball</label>
+                    <label><input type="checkbox" value="outdoor"> Outdoor</label>
+                    <label><input type="checkbox" value="clothing"> Clothing</label>
+                </div>
+                <select id="uploadLabel">
+                    <option value="">Choose correct label</option>
+                    <option>Boy playing with a ball</option>
+                    <option>Ball</option>
+                    <option>Clothing</option>
+                </select>
+                <button class="primary-btn" id="saveImage">Add to Dataset</button>
+            </div>
+
+            <div class="info-note">
+                <span>💡</span>
+                A labelled dataset contains input data paired
+                with the correct output labels.
+            </div>
+        </div>
+
+        <!-- TRAINING -->
+        <div class="tab-panel" id="training">
+            <div class="training-center">
+                <div class="training-brain">🧠</div>
+                <span class="eyebrow">MODEL TRAINING STATION</span>
+                <h2>Ready to teach the model?</h2>
+                <p>
+                    Your labelled images will be used to teach a
+                    simple nearest-neighbour classifier how to
+                    associate image features with output labels.
+                </p>
+
+                <div class="training-stats">
+                    <div>
+                        <strong id="trainImages">4</strong>
+                        <span>Training Images</span>
+                    </div>
+                    <div>
+                        <strong id="trainLabels">3</strong>
+                        <span>Output Classes</span>
+                    </div>
+                    <div>
+                        <strong id="trainStatus">Not trained</strong>
+                        <span>Model Status</span>
+                    </div>
+                </div>
+
+                <button class="primary-btn train-btn" id="trainButton">
+                    ⚡ Train My Model
+                </button>
+
+                <div class="progress-wrap hidden" id="progressWrap">
+                    <div class="progress-bar">
+                        <div id="progressFill"></div>
+                    </div>
+                    <p id="trainingMessage">Learning patterns...</p>
+                </div>
+
+                <div class="success-message hidden" id="successMessage">
+                    <span>✓</span>
+                    Model training completed! You can now test it.
+                </div>
+            </div>
+        </div>
+
+        <!-- PREDICTION -->
+        <div class="tab-panel" id="prediction">
+            <div class="panel-heading">
+                <div>
+                    <h3>Test your trained model</h3>
+                    <p>Select the features of a new input image.</p>
+                </div>
+                <span class="counter">NEW INPUT</span>
+            </div>
+
+            <div class="prediction-layout">
+                <div class="prediction-input">
+                    <div class="test-image">🔍</div>
+                    <h3>What can you see?</h3>
+                    <p>Select the features present in your new image.</p>
+
+                    <div class="feature-options" id="testFeatures">
+                        <label><input type="checkbox" value="person"> Person</label>
+                        <label><input type="checkbox" value="ball"> Ball</label>
+                        <label><input type="checkbox" value="outdoor"> Outdoor</label>
+                        <label><input type="checkbox" value="clothing"> Clothing</label>
+                    </div>
+
+                    <button class="primary-btn" id="predictButton">
+                        🎯 Predict Output
+                    </button>
+                </div>
+
+                <div class="prediction-result" id="predictionResult">
+                    <div class="result-icon">?</div>
+                    <span class="eyebrow">MODEL PREDICTION</span>
+                    <h2>Waiting for input</h2>
+                    <p>Your model's predicted label will appear here.</p>
+                </div>
+            </div>
+
+            <div class="info-note">
+                <span>💡</span>
+                The model compares the selected features with
+                the labelled training examples to find the closest match.
+            </div>
+        </div>
+    </section>
+
+    <section class="takeaway">
+        <div class="takeaway-icon">💡</div>
+        <div>
+            <span class="eyebrow">REMEMBER THIS</span>
+            <h2>Input + Correct Label = Training Example</h2>
+            <p>
+                Supervised learning uses labelled examples to learn
+                a relationship and predict outputs for unseen data.
+            </p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="brand">
+        <span class="brand-icon">✳</span>
+        <h3>AI LABORATORY</h3>
+    </div>
+    <p>Explore AI. Learn by doing. Build your understanding.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
