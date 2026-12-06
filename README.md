@@ -1,4 +1,4 @@
-<img width="200" height="200" alt="RachelDratchAnimatedBrainGIFbytruTV&#39;sLateNightSnack" src="https://github.com/user-attachments/assets/95e3b401-caf5-49ea-a073-6400a8814591" />
+<img width="900" height="200" alt="RachelDratchAnimatedBrainGIFbytruTV&#39;sLateNightSnack" src="https://github.com/user-attachments/assets/95e3b401-caf5-49ea-a073-6400a8814591" />
 
 
 
