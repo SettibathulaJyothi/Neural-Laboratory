@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discriminative Modelling Lab</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">🧠</span>
+    <div>
+      <h2>AI Laboratory</h2>
+      <p>Machine Learning Classroom</p>
+    </div>
+  </div>
+  <span class="lesson-tag">SUPERVISED LEARNING</span>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <div>
+      <span class="eyebrow">INTERACTIVE LEARNING MODULE</span>
+      <h1>Discriminative <span>Modelling</span></h1>
+      <p>
+        How does a machine learn to distinguish between a dog and a cat?
+        Let's train a model and find out!
+      </p>
+      <div class="hero-pills">
+        <span>🐶 Dogs</span>
+        <span>🐱 Cats</span>
+        <span>🤖 AI Classification</span>
+      </div>
+    </div>
+    <div class="hero-art">🐶<span>VS</span>🐱</div>
+  </section>
+
+  <section class="concept section">
+    <div class="section-heading">
+      <span class="number">01</span>
+      <div>
+        <h2>What is Discriminative Modelling?</h2>
+        <p>Understand how a model separates different classes.</p>
+      </div>
+    </div>
+
+    <div class="concept-card">
+      <div class="concept-icon">🔍</div>
+      <div>
+        <h3>Learn to distinguish!</h3>
+        <p>
+          Discriminative modelling is an approach in machine learning
+          where the model learns the differences between classes.
+          It learns a decision boundary that separates one class
+          from another.
+        </p>
+        <p>
+          For example, when an image contains a dog or a cat,
+          the model learns to predict which class the image belongs to.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="training section">
+    <div class="section-heading">
+      <span class="number">02</span>
+      <div>
+        <h2>Training Dataset</h2>
+        <p>These are labelled examples given to the machine.</p>
+      </div>
+    </div>
+
+    <div class="dataset-grid">
+      <div class="dataset-card dog-card">
+        <div class="dataset-heading">
+          <span>🐶</span>
+          <div>
+            <h3>Label: Dogs</h3>
+            <p>Class 1 · Dog examples</p>
+          </div>
+          <span class="sample-count">5 images</span>
+        </div>
+        <div class="image-grid" id="dogTraining"></div>
+      </div>
+
+      <div class="dataset-card cat-card">
+        <div class="dataset-heading">
+          <span>🐱</span>
+          <div>
+            <h3>Label: Cats</h3>
+            <p>Class 2 · Cat examples</p>
+          </div>
+          <span class="sample-count">5 images</span>
+        </div>
+        <div class="image-grid" id="catTraining"></div>
+      </div>
+    </div>
+
+    <div class="training-action">
+      <div>
+        <strong>Ready to train?</strong>
+        <p>The model will learn from these labelled examples.</p>
+      </div>
+      <button class="primary-btn" id="trainBtn">
+        🧠 Train Model
+      </button>
+    </div>
+
+    <div class="training-status" id="trainingStatus">
+      <span class="status-dot"></span>
+      Model is waiting for training data.
+    </div>
+  </section>
+
+  <section class="learning-flow section">
+    <div class="section-heading">
+      <span class="number">03</span>
+      <div>
+        <h2>How Does It Learn?</h2>
+        <p>Follow the learning process.</p>
+      </div>
+    </div>
+
+    <div class="flow-grid">
+      <div class="flow-card">
+        <span>🖼️</span>
+        <h3>Input</h3>
+        <p>Animal images are provided.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <span>🏷️</span>
+        <h3>Labels</h3>
+        <p>Each image has a correct label.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <span>🧠</span>
+        <h3>Learning</h3>
+        <p>The model learns class differences.</p>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-card">
+        <span>🎯</span>
+        <h3>Prediction</h3>
+        <p>It predicts a new image's class.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testing section">
+    <div class="section-heading">
+      <span class="number">04</span>
+      <div>
+        <h2>Test Your Model</h2>
+        <p>Give the trained model a new image.</p>
+      </div>
+    </div>
+
+    <div class="test-panel">
+      <div class="test-instructions">
+        <h3>Choose a new input image</h3>
+        <p>Select an animal the model has not seen during training.</p>
+      </div>
+
+      <div class="test-images" id="testImages"></div>
+
+      <div class="upload-area">
+        <label for="imageUpload" class="upload-label">
+          <span>📤</span>
+          <strong>Upload your own image</strong>
+          <small>Choose a JPG, PNG or WEBP image</small>
+        </label>
+        <input type="file" id="imageUpload" accept="image/png,image/jpeg,image/webp">
+      </div>
+
+      <div class="selected-area" id="selectedArea">
+        <span>👆</span> Select an image to begin testing.
+      </div>
+
+      <button class="predict-btn" id="predictBtn" disabled>
+        ✨ Predict Animal
+      </button>
+
+      <div class="prediction-result" id="predictionResult">
+        <div class="result-placeholder">
+          <span>🤖</span>
+          <h3>Waiting for input</h3>
+          <p>Your model's prediction will appear here.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mixed section">
+    <div class="section-heading">
+      <span class="number">05</span>
+      <div>
+        <h2>Multiple Object Classification</h2>
+        <p>Can the model identify different animals in one scene?</p>
+      </div>
+    </div>
+
+    <div class="mixed-card">
+      <div class="mixed-top">
+        <div>
+          <h3>Animal Recognition Example</h3>
+          <p>Identify the animals in this sample collection.</p>
+        </div>
+        <span class="example-label">EXAMPLE</span>
+      </div>
+
+      <div class="mixed-images" id="mixedImages"></div>
+
+      <button class="secondary-btn" id="mixedBtn">
+        🔍 Analyse Images
+      </button>
+
+      <div class="mixed-output" id="mixedOutput">
+        <p>Press Analyse Images to see the output.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="comparison section">
+    <div class="section-heading">
+      <span class="number">06</span>
+      <div>
+        <h2>What Did We Learn?</h2>
+        <p>Remember the key idea.</p>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <span>🧠</span>
+        <h3>Discriminative Model</h3>
+        <p>Learns how to distinguish classes and predict the correct label.</p>
+        <div class="compare-highlight">Which class does it belong to?</div>
+      </div>
+      <div class="compare-card">
+        <span>🎨</span>
+        <h3>Generative Model</h3>
+        <p>Learns the data distribution and can generate new similar data.</p>
+        <div class="compare-highlight">What new data can it create?</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quiz section">
+    <div class="section-heading">
+      <span class="number">07</span>
+      <div>
+        <h2>Quick Knowledge Check</h2>
+        <p>Let's see what you understood!</p>
+      </div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-progress" id="quizProgress">QUESTION 1 OF 3</div>
+      <h3 id="quizQuestion"></h3>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+      <button class="primary-btn" id="nextQuizBtn" disabled>Next Question →</button>
+    </div>
+  </section>
+
+  <footer>
+    <div>🧠 AI Laboratory</div>
+    <p>Learn · Experiment · Discover</p>
+    <small>Educational demonstration of Discriminative Modelling</small>
+  </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
