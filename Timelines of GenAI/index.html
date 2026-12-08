@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generative AI Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <nav class="top-nav">
+    <div class="logo">✦ AI EXPLORER</div>
+    <span>STUDENT LEARNING LAB</span>
+  </nav>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="eyebrow">DISCOVER THE WORLD OF AI</span>
+      <h1>Welcome to the world of <span>Generative AI!</span></h1>
+      <p>How did AI evolve? How can a computer create pictures, stories and music? Let's explore and find out!</p>
+      <button class="hero-btn" onclick="goTo('timeline')">
+        Start Exploring →
+      </button>
+    </div>
+
+    <div class="hero-image">
+      <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=900"
+           alt="Artificial intelligence technology">
+      <div class="floating-label">✨ Imagine. Create. Discover.</div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <span>📅 1956 – 2023</span>
+    <span>🧠 Learn through exploration</span>
+    <span>🎨 Visual learning experience</span>
+  </div>
+</header>
+
+<nav class="navigation">
+  <button class="nav-btn active" data-section="timeline">📅 Timeline</button>
+  <button class="nav-btn" data-section="concept">✨ How AI Creates</button>
+  <button class="nav-btn" data-section="comparison">⚖️ Compare AI</button>
+  <button class="nav-btn" data-section="experiment">🧪 Try It</button>
+  <button class="nav-btn" data-section="quiz">🏆 Quiz</button>
+</nav>
+
+<main>
+
+<!-- TIMELINE -->
+
+<section id="timeline" class="section active">
+
+  <div class="section-heading">
+    <span class="eyebrow">THE JOURNEY OF AI</span>
+    <h2>Timeline of Generative AI</h2>
+    <p>Explore important milestones that helped AI grow into the technology we use today.</p>
+  </div>
+
+  <div class="timeline-filter" id="timelineFilter">
+    <button class="filter-btn active" data-filter="all">All Years</button>
+    <button class="filter-btn" data-filter="early">1956–1997</button>
+    <button class="filter-btn" data-filter="growth">2011–2017</button>
+    <button class="filter-btn" data-filter="modern">2018–2023</button>
+  </div>
+
+  <div class="timeline-layout">
+    <div class="timeline-list" id="timelineList"></div>
+
+    <div class="event-card" id="eventCard">
+      <div id="eventArtwork" class="event-artwork"></div>
+      <div class="event-content">
+        <span class="event-label">START YOUR JOURNEY</span>
+        <h2>Explore AI History</h2>
+        <p>Choose a year from the timeline to discover an important event.</p>
+        <div class="event-hint">👆 Select any milestone to learn more.</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- HOW GENERATIVE AI WORKS -->
+
+<section id="concept" class="section">
+
+  <div class="section-heading">
+    <span class="eyebrow">LET'S UNDERSTAND</span>
+    <h2>How does Generative AI create?</h2>
+    <p>Imagine teaching a computer to create a picture. Let's understand the process step by step.</p>
+  </div>
+
+  <div class="concept-banner">
+    <img src="https://images.unsplash.com/photo-1686191128892-3b8e2e8b6b0c?w=900"
+         alt="Generative AI digital artwork">
+    <div>
+      <span class="eyebrow">THE BIG IDEA</span>
+      <h2>AI learns patterns and generates something new!</h2>
+      <p>It learns from examples and uses the patterns it discovers to generate new content.</p>
+    </div>
+  </div>
+
+  <div class="steps-heading">
+    <h3>Explore the process</h3>
+    <p>Click each step to understand what happens.</p>
+  </div>
+
+  <div class="learning-steps">
+
+    <button class="step-card active" data-step="0">
+      <span class="step-number">01</span>
+      <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=400" alt="Cat examples">
+      <strong>Collect Examples</strong>
+      <small>Give AI many examples.</small>
+    </button>
+
+    <button class="step-card" data-step="1">
+      <span class="step-number">02</span>
+      <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400" alt="Neural network">
+      <strong>Learn Patterns</strong>
+      <small>AI learns patterns in data.</small>
+    </button>
+
+    <button class="step-card" data-step="2">
+      <span class="step-number">03</span>
+      <img src="https://images.unsplash.com/photo-1686191128892-3b8e2e8b6b0c?w=400" alt="AI content generation">
+      <strong>Generate Content</strong>
+      <small>AI creates new content.</small>
+    </button>
+
+    <button class="step-card" data-step="3">
+      <span class="step-number">04</span>
+      <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=400" alt="Cat image">
+      <strong>See the Result</strong>
+      <small>Explore the generated result.</small>
+    </button>
+
+  </div>
+
+  <div class="step-explanation" id="stepExplanation"></div>
+
+  <div class="prompt-demo">
+    <span class="eyebrow">EXAMPLE OF A TEXT PROMPT</span>
+    <h3>What would you like AI to create?</h3>
+
+    <div class="prompt-box">
+      <span>✦</span>
+      <input id="promptInput" value="A cute robot playing with a puppy">
+      <button id="promptBtn">Explore →</button>
+    </div>
+
+    <div id="promptResult" class="prompt-result">
+      💡 A prompt is an instruction given to Generative AI.
+    </div>
+  </div>
+
+</section>
+
+<!-- COMPARISON -->
+
+<section id="comparison" class="section">
+
+  <div class="section-heading">
+    <span class="eyebrow">TWO DIFFERENT APPROACHES</span>
+    <h2>Generative AI vs Conventional AI</h2>
+    <p>Look at the examples and discover what each type of AI does.</p>
+  </div>
+
+  <div class="visual-comparison">
+
+    <div class="visual-ai generative">
+      <div class="visual-tag">✨ GENERATIVE AI</div>
+      <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=700" alt="Cat">
+      <h3>Creates something new</h3>
+      <p>Imagine asking AI to create a new picture of a cat.</p>
+      <div class="output-label">OUTPUT: A NEW IMAGE 🎨</div>
+    </div>
+
+    <div class="visual-ai conventional">
+      <div class="visual-tag">📊 CONVENTIONAL AI</div>
+      <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=700" alt="Cat recognition example">
+      <h3>Recognizes existing things</h3>
+      <p>Imagine showing AI a cat picture and asking it to identify the animal.</p>
+      <div class="output-label">OUTPUT: CAT 🐱</div>
+    </div>
+
+  </div>
+
+  <div class="comparison-question">
+    <h3>💭 Can you spot the difference?</h3>
+    <p>Choose the activity you want to explore.</p>
+
+    <div class="choice-row">
+      <button class="choice-btn" id="createChoice">🎨 Create a new picture</button>
+      <button class="choice-btn" id="recognizeChoice">🔍 Identify a picture</button>
+    </div>
+
+    <div id="choiceResult" class="choice-result">
+      Select an activity above!
+    </div>
+  </div>
+
+  <div class="section-heading table-heading">
+    <h2>Let's compare the features</h2>
+    <p>Choose a topic to see the differences.</p>
+  </div>
+
+  <div class="compare-tabs">
+    <button class="compare-tab active" data-index="0">Goal</button>
+    <button class="compare-tab" data-index="1">Training</button>
+    <button class="compare-tab" data-index="2">Dataset</button>
+    <button class="compare-tab" data-index="3">Output</button>
+    <button class="compare-tab" data-index="4">Applications</button>
+  </div>
+
+  <div id="comparisonDetail" class="comparison-detail"></div>
+
+</section>
+
+<!-- EXPERIMENT -->
+
+<section id="experiment" class="section">
+
+  <div class="section-heading">
+    <span class="eyebrow">LEARN BY DOING</span>
+    <h2>AI Activity Zone</h2>
+    <p>Try these small activities and understand the difference between creating and recognizing.</p>
+  </div>
+
+  <div class="activity-grid">
+
+    <div class="activity-card">
+      <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=700" alt="AI technology">
+
+      <div class="activity-content">
+        <span class="activity-tag">ACTIVITY 01</span>
+        <h3>🎨 AI Prompt Explorer</h3>
+        <p>Choose a prompt and discover what a Generative AI system could create.</p>
+
+        <label for="activityPrompt">Choose your prompt:</label>
+
+        <select id="activityPrompt">
+          <option value="A robot in a beautiful garden">A robot in a garden</option>
+          <option value="A flying car in a futuristic city">A flying car</option>
+          <option value="A colourful underwater world">Underwater world</option>
+          <option value="A cute puppy wearing sunglasses">A puppy with sunglasses</option>
+        </select>
+
+        <button class="activity-btn" id="generateDemo">Explore Prompt ✨</button>
+
+        <div class="activity-output" id="generateOutput">
+          Your selected prompt will appear here.
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-card">
+      <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=700" alt="Cat recognition">
+
+      <div class="activity-content">
+        <span class="activity-tag">ACTIVITY 02</span>
+        <h3>🔍 AI Recognition Lab</h3>
+        <p>Choose an object and see how a classification system labels it.</p>
+
+        <label for="objectSelect">Select an object:</label>
+
+        <select id="objectSelect">
+          <option value="cat">🐱 Cat</option>
+          <option value="dog">🐶 Dog</option>
+          <option value="car">🚗 Car</option>
+          <option value="banana">🍌 Banana</option>
+        </select>
+
+        <button class="activity-btn" id="recognizeDemo">Recognize Object →</button>
+
+        <div class="activity-output" id="recognizeOutput">
+          Select an object to begin.
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="learning-note">
+    💡 These are classroom demonstrations of AI concepts, not live AI model predictions.
+  </div>
+
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz" class="section">
+
+  <div class="section-heading">
+    <span class="eyebrow">TIME TO TEST YOURSELF</span>
+    <h2>Picture Quiz Challenge 🏆</h2>
+    <p>Look carefully at each question and select the correct answer.</p>
+  </div>
+
+  <div class="quiz-card">
+
+    <div class="quiz-top">
+      <span id="questionNumber">QUESTION 1 / 6</span>
+      <span id="scoreLabel">⭐ Score: 0</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <img id="quizImage" src="" alt="Quiz illustration">
+
+    <h2 id="question">Question goes here</h2>
+
+    <div id="options" class="quiz-options"></div>
+
+    <div id="feedback" class="feedback"></div>
+
+    <button id="nextBtn" class="primary-btn" disabled>Next Question →</button>
+
+    <div id="quizResult" class="quiz-result hidden">
+      <div class="trophy">🏆</div>
+      <h2>Challenge Completed!</h2>
+      <p id="finalScore"></p>
+      <button class="primary-btn" id="restartBtn">Play Again ↻</button>
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">✦ GENERATIVE AI EXPLORER</div>
+  <p>Learn through pictures. Understand through experiments.</p>
+  <small>Educational application for students</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
