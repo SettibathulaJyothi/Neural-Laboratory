@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Noise | Generative AI Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="brand">✦ AI LABORATORY</div>
+    <span class="lab-tag">GENERATIVE AI EXPERIMENT</span>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="eyebrow">GENERATIVE AI · NOISE TO IMAGE</div>
+        <h1>Random Noise <span>Generator</span></h1>
+        <p>
+            Can random pixels become a meaningful image?
+            Explore how a generative model learns patterns
+            and creates new visual samples.
+        </p>
+    </section>
+
+    <section class="learning-flow">
+        <div class="flow-step active" id="flow1">
+            <span>01</span>
+            <div>
+                <strong>Random Noise</strong>
+                <small>Unstructured input</small>
+            </div>
+        </div>
+        <div class="flow-line"></div>
+        <div class="flow-step" id="flow2">
+            <span>02</span>
+            <div>
+                <strong>Generative Model</strong>
+                <small>Pattern generation</small>
+            </div>
+        </div>
+        <div class="flow-line"></div>
+        <div class="flow-step" id="flow3">
+            <span>03</span>
+            <div>
+                <strong>Generated Samples</strong>
+                <small>Structured output</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="workspace">
+
+        <!-- RANDOM NOISE -->
+        <div class="panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="number">01 / INPUT</span>
+                    <h2>Random Noise</h2>
+                    <p>Explore unpredictable pixel patterns.</p>
+                </div>
+                <span class="status-pill noise-status">RANDOM</span>
+            </div>
+
+            <div class="canvas-frame noise-frame">
+                <canvas id="noiseCanvas" width="400" height="260"></canvas>
+                <span class="canvas-label">NOISE DATA</span>
+            </div>
+
+            <div class="control-group">
+                <div class="control-label">
+                    <label for="intensity">Noise Intensity</label>
+                    <strong id="intensityValue">100%</strong>
+                </div>
+                <input type="range" id="intensity"
+                       min="10" max="100" value="100">
+                <div class="range-labels">
+                    <span>Low</span><span>High</span>
+                </div>
+            </div>
+
+            <div class="info-strip">
+                <span>▦</span>
+                <div>
+                    <strong>What is random noise?</strong>
+                    <p>Randomly distributed pixel values without an organized visual pattern.</p>
+                </div>
+            </div>
+
+            <button class="secondary-btn" id="noiseBtn">
+                ↻ Generate New Noise
+            </button>
+        </div>
+
+        <!-- MODEL -->
+        <div class="panel model-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="number">02 / PROCESSING</span>
+                    <h2>Generative Model</h2>
+                    <p>Transforming random input into structured output.</p>
+                </div>
+                <span class="status-pill model-status" id="modelStatus">IDLE</span>
+            </div>
+
+            <div class="model-visual">
+                <div class="neural-icon">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="core">✦</div>
+                    <span class="node node-one"></span>
+                    <span class="node node-two"></span>
+                    <span class="node node-three"></span>
+                </div>
+                <h3>GEN AI ENGINE</h3>
+                <p id="modelMessage">Waiting for input...</p>
+                <div class="progress-track">
+                    <div id="progressBar"></div>
+                </div>
+                <span id="progressText">0% COMPLETE</span>
+            </div>
+
+            <div class="model-details">
+                <div>
+                    <span>INPUT</span>
+                    <strong>Random values</strong>
+                </div>
+                <div>
+                    <span>PROCESS</span>
+                    <strong>Learned patterns*</strong>
+                </div>
+                <div>
+                    <span>OUTPUT</span>
+                    <strong>Visual samples</strong>
+                </div>
+            </div>
+
+            <button class="generate-btn" id="generateBtn">
+                ✦ Generate Image
+            </button>
+
+            <p class="model-note">
+                *Conceptual model visualization, not a trained neural network.
+            </p>
+        </div>
+
+        <!-- OUTPUT -->
+        <div class="panel output-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="number">03 / OUTPUT</span>
+                    <h2>Generative Samples</h2>
+                    <p>Explore the resulting visual patterns.</p>
+                </div>
+                <span class="status-pill output-status">OUTPUT</span>
+            </div>
+
+            <div class="canvas-frame output-frame">
+                <canvas id="outputCanvas" width="600" height="390"></canvas>
+                <div class="output-placeholder" id="outputPlaceholder">
+                    <span>✧</span>
+                    <strong>Your generated image appears here</strong>
+                    <small>Click Generate Image to begin</small>
+                </div>
+            </div>
+
+            <div class="output-meta">
+                <span id="sampleNumber">SAMPLE #00</span>
+                <span id="sampleType">AWAITING GENERATION</span>
+            </div>
+
+            <div class="sample-gallery">
+                <div class="gallery-heading">
+                    <strong>Generated Samples</strong>
+                    <span>Choose a sample</span>
+                </div>
+                <div class="gallery-grid" id="gallery">
+                    <div class="empty-sample">Sample 01</div>
+                    <div class="empty-sample">Sample 02</div>
+                    <div class="empty-sample">Sample 03</div>
+                </div>
+            </div>
+
+            <button class="secondary-btn" id="moreBtn" disabled>
+                + Generate Another Sample
+            </button>
+        </div>
+
+    </section>
+
+    <!-- LEARNING AREA -->
+    <section class="learning-section">
+        <div class="section-heading">
+            <span class="number">EXPLORE THE PROCESS</span>
+            <h2>How does it work?</h2>
+            <p>Follow the stages of our noise-to-image demonstration.</p>
+        </div>
+
+        <div class="step-cards">
+            <article class="step-card">
+                <span class="step-icon">▦</span>
+                <span class="step-count">STEP 01</span>
+                <h3>Start with Noise</h3>
+                <p>Random pixel values create an unstructured input. The noise pattern itself does not represent a recognizable scene.</p>
+            </article>
+
+            <article class="step-card">
+                <span class="step-icon">◉</span>
+                <span class="step-count">STEP 02</span>
+                <h3>Generative Process</h3>
+                <p>A generative model learns patterns from training data and uses a learned representation to produce new samples.</p>
+            </article>
+
+            <article class="step-card">
+                <span class="step-icon">▧</span>
+                <span class="step-count">STEP 03</span>
+                <h3>Create Images</h3>
+                <p>The model can produce new images with meaningful structures and visual patterns based on what it has learned.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE LEARNING -->
+    <section class="experiment-section">
+        <div class="experiment-header">
+            <div>
+                <span class="number">YOUR EXPERIMENT</span>
+                <h2>Try It Yourself!</h2>
+                <p>Test your understanding of random noise.</p>
+            </div>
+            <span class="experiment-icon">⚗</span>
+        </div>
+
+        <div class="experiment-content">
+            <h3>What happens when you change the noise input?</h3>
+            <p>Generate a new noise pattern and compare the resulting samples.</p>
+
+            <div class="experiment-buttons">
+                <button id="experimentNoise">Generate Noise</button>
+                <button id="experimentGenerate">Generate Sample</button>
+                <button id="experimentReset">Reset Experiment</button>
+            </div>
+
+            <div class="experiment-result" id="experimentResult">
+                💡 Start your experiment by generating random noise!
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="quiz-section">
+        <span class="number">QUICK KNOWLEDGE CHECK</span>
+        <h2>Test Your Knowledge 🧠</h2>
+
+        <div class="question-card">
+            <h3>1. What does a random noise dataset contain?</h3>
+            <div class="quiz-options" id="quizOptions">
+                <button data-answer="wrong">A. Only organized photographs</button>
+                <button data-answer="correct">B. Randomly distributed data values</button>
+                <button data-answer="wrong">C. Only labeled text</button>
+            </div>
+            <p id="quizFeedback"></p>
+        </div>
+    </section>
+
+    <footer>
+        <div>✦ AI LABORATORY</div>
+        <p>Explore · Experiment · Understand Artificial Intelligence</p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
