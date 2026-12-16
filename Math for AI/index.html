@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Math Lab | Unit 3</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">🧠</span>
+    <div>
+      <h1>AI MATH LAB</h1>
+      <p>Mathematics for Artificial Intelligence</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="unit">AI UNIT 3</span>
+    <span class="score">⭐ <b id="score">0</b></span>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="eyebrow">WELCOME TO YOUR LEARNING LAB</span>
+    <h2>Explore. Experiment.<br><span>Think like AI!</span></h2>
+    <p>Discover patterns, play with probability and explore data through interactive mathematical experiments.</p>
+    <button class="primary" onclick="showPage('patterns')">Start Exploring 🚀</button>
+  </div>
+  <div class="hero-visual">
+    <div class="cube cube1">2</div>
+    <div class="cube cube2">5</div>
+    <div class="cube cube3">9</div>
+    <div class="brain">🧠</div>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="sidebar">
+    <p class="nav-heading">LEARNING ZONE</p>
+    <button class="nav active" data-page="patterns">🧊 Number Patterns</button>
+    <button class="nav" data-page="probability">🎲 Probability Lab</button>
+    <button class="nav" data-page="statistics">📊 Statistics Lab</button>
+    <button class="nav" data-page="graphs">📈 Graph Builder</button>
+    <button class="nav" data-page="generator">✨ Question Generator</button>
+    <button class="nav" data-page="quiz">🏆 Math Challenge</button>
+    <div class="sidebar-note">
+      <span>🤖</span>
+      <p>AI learns by discovering patterns in data!</p>
+    </div>
+  </aside>
+
+  <main class="workspace">
+
+    <!-- PATTERNS -->
+    <section class="page active" id="patterns">
+      <div class="heading">
+        <span class="eyebrow">ACTIVITY 01</span>
+        <h2>🧊 Number Pattern Explorer</h2>
+        <p>Change the values and observe how mathematical patterns grow.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h3>Multiplication Blocks</h3>
+          <span class="live">● LIVE MODEL</span>
+        </div>
+        <div class="stage">
+          <p id="multiCaption">2 rows × 1 column</p>
+          <div id="multiGrid" class="block-grid"></div>
+          <h3>Total blocks: <span id="multiTotal">2</span></h3>
+        </div>
+        <div class="control">
+          <label>Number of columns: <b id="multiValue">1</b></label>
+          <input type="range" id="multiSlider" min="1" max="9" step="2" value="1">
+        </div>
+        <div class="equation" id="multiEquation">2 × 1 = 2</div>
+        <div class="explanation" id="multiExplain"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <h3>Square Number Builder 🔺</h3>
+          <span class="live">INTERACTIVE</span>
+        </div>
+        <div class="stage">
+          <p id="squareCaption">1 × 1 arrangement</p>
+          <div id="squareGrid" class="square-grid"></div>
+          <h3>Total: <span id="squareTotal">1</span></h3>
+        </div>
+        <div class="control">
+          <label>Square size: <b id="squareValue">1 × 1</b></label>
+          <input type="range" id="squareSlider" min="1" max="6" value="1">
+        </div>
+        <div class="equation" id="squareEquation">1 × 1 = 1</div>
+        <div class="explanation" id="squareExplain"></div>
+      </div>
+
+      <div class="card">
+        <h3>🔍 Missing Number Detective</h3>
+        <p>Find the missing numbers in this square number pattern.</p>
+        <div class="sequence" id="patternQuestion">
+          <span>1</span><span>4</span><span>?</span><span>?</span><span>25</span><span>36</span>
+        </div>
+        <div class="answer-row">
+          <input id="patternA" type="number" placeholder="Missing 1">
+          <input id="patternB" type="number" placeholder="Missing 2">
+          <button class="primary" id="patternCheck">Check</button>
+        </div>
+        <p class="feedback" id="patternFeedback"></p>
+        <button class="secondary" onclick="newPattern()">🔄 New question</button>
+      </div>
+    </section>
+
+    <!-- PROBABILITY -->
+    <section class="page" id="probability">
+      <div class="heading">
+        <span class="eyebrow">ACTIVITY 02</span>
+        <h2>🎲 Probability Playground</h2>
+        <p>Experiment with chance and discover how likely an event is.</p>
+      </div>
+
+      <div class="grid-two">
+        <div class="card experiment">
+          <h3>🪙 Coin Toss</h3>
+          <div id="coin" class="coin">?</div>
+          <p id="coinResult">Ready to toss?</p>
+          <button class="primary" id="tossBtn">Flip Coin</button>
+          <div class="stats-row">
+            <span>Heads: <b id="heads">0</b></span>
+            <span>Tails: <b id="tails">0</b></span>
+          </div>
+          <button class="secondary" onclick="resetCoin()">Reset experiment</button>
+        </div>
+
+        <div class="card experiment">
+          <h3>🎲 Roll a Dice</h3>
+          <div id="dice" class="dice">⚀</div>
+          <p id="diceResult">Ready to roll?</p>
+          <button class="primary" id="rollBtn">Roll Dice</button>
+          <div class="stats-row">
+            <span>Rolls: <b id="rollCount">0</b></span>
+            <span>Sixes: <b id="sixCount">0</b></span>
+          </div>
+          <p class="small">A standard die has six possible outcomes.</p>
+          <button class="secondary" onclick="resetDice()">Reset experiment</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🎡 Colour Probability Spinner</h3>
+        <p>Choose a colour and spin the wheel. Each colour has a different probability.</p>
+        <div class="spinner-area">
+          <div class="spinner" id="spinner">
+            <div class="spin-label">SPIN!</div>
+          </div>
+          <div class="spinner-info">
+            <label for="colourChoice">Predict the colour</label>
+            <select id="colourChoice">
+              <option value="Red">Red</option>
+              <option value="Blue">Blue</option>
+              <option value="Green">Green</option>
+              <option value="Yellow">Yellow</option>
+            </select>
+            <button class="primary" id="spinBtn">Spin Wheel</button>
+            <p id="spinResult">Make your prediction first!</p>
+            <p id="spinProbability"></p>
+          </div>
+        </div>
+        <p class="small">The wheel has 8 equal sections: Red (4), Blue (2), Green (1), Yellow (1).</p>
+      </div>
+
+      <div class="concept">
+        <h3>💡 Probability Formula</h3>
+        <div class="formula">Probability = Favourable outcomes / Total possible outcomes</div>
+        <p>Example: Probability of getting Heads = 1/2 = 0.5 = 50%.</p>
+      </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="page" id="statistics">
+      <div class="heading">
+        <span class="eyebrow">ACTIVITY 03</span>
+        <h2>📊 Statistics Laboratory</h2>
+        <p>Enter data and discover its mathematical story.</p>
+      </div>
+
+      <div class="card">
+        <h3>🧮 Data Analyzer</h3>
+        <p>Enter numbers separated by commas.</p>
+        <input id="dataInput" class="wide-input" value="10, 20, 20, 30, 40, 50">
+        <div class="button-row">
+          <button class="primary" id="analyzeBtn">Analyze Data</button>
+          <button class="secondary" onclick="loadData()">Load sample</button>
+        </div>
+        <p class="feedback" id="dataError"></p>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><span>AVERAGE</span><strong id="mean">30</strong><small>Mean</small></div>
+        <div class="stat-card"><span>MIDDLE</span><strong id="median">25</strong><small>Median</small></div>
+        <div class="stat-card"><span>MOST COMMON</span><strong id="mode">20</strong><small>Mode</small></div>
+        <div class="stat-card"><span>DIFFERENCE</span><strong id="range">40</strong><small>Range</small></div>
+      </div>
+
+      <div class="card">
+        <h3>What do these values mean?</h3>
+        <div class="definition"><b>Mean:</b> Sum of all values ÷ Number of values.</div>
+        <div class="definition"><b>Median:</b> The middle value after sorting the data.</div>
+        <div class="definition"><b>Mode:</b> The most frequently occurring value.</div>
+        <div class="definition"><b>Range:</b> Highest value − Lowest value.</div>
+        <p class="explanation" id="dataExplain">Your data has been analyzed.</p>
+      </div>
+    </section>
+
+    <!-- GRAPHS -->
+    <section class="page" id="graphs">
+      <div class="heading">
+        <span class="eyebrow">ACTIVITY 04</span>
+        <h2>📈 Interactive Graph Builder</h2>
+        <p>Change the data and see how a graph represents it.</p>
+      </div>
+
+      <div class="card">
+        <h3>Change the values</h3>
+        <div class="graph-inputs">
+          <label>Apples <input class="graph-value" type="number" min="0" max="100" value="8"></label>
+          <label>Bananas <input class="graph-value" type="number" min="0" max="100" value="5"></label>
+          <label>Oranges <input class="graph-value" type="number" min="0" max="100" value="10"></label>
+          <label>Grapes <input class="graph-value" type="number" min="0" max="100" value="6"></label>
+        </div>
+        <button class="primary" id="graphBtn">Update Graph</button>
+      </div>
+
+      <div class="card">
+        <h3>🍎 Fruit Data Visualization</h3>
+        <div id="barGraph" class="bar-graph"></div>
+        <p class="small">The height of each bar represents the quantity.</p>
+      </div>
+    </section>
+
+    <!-- QUESTION GENERATOR -->
+    <section class="page" id="generator">
+      <div class="heading">
+        <span class="eyebrow">ACTIVITY 05</span>
+        <h2>✨ Smart Math Question Generator</h2>
+        <p>Generate new problems and test your mathematical thinking.</p>
+      </div>
+
+      <div class="card generator-card">
+        <div class="robot">🤖</div>
+        <h3>Math Question Assistant</h3>
+        <p>Select a topic and difficulty. Your new question will be generated instantly.</p>
+        <div class="generator-controls">
+          <label>Topic
+            <select id="genTopic">
+              <option value="all">All topics</option>
+              <option value="pattern">Number patterns</option>
+              <option value="probability">Probability</option>
+              <option value="statistics">Statistics</option>
+              <option value="multiplication">Multiplication</option>
+            </select>
+          </label>
+          <label>Difficulty
+            <select id="genDifficulty">
+              <option value="easy">Easy</option>
+              <option value="medium">Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+        </div>
+        <button class="primary" id="generateBtn">✨ Generate New Question</button>
+
+        <div id="generatedQuestion" class="generated-question">
+          <span class="eyebrow">YOUR QUESTION</span>
+          <h3 id="questionText">Click Generate New Question to begin!</h3>
+          <p id="questionHint"></p>
+          <button class="secondary" id="hintBtn">💡 Show Hint</button>
+          <div id="questionAnswerArea" class="answer-row hidden">
+            <input id="generatedAnswer" placeholder="Enter your answer">
+            <button class="primary" id="submitGenerated">Submit</button>
+          </div>
+          <p class="feedback" id="generatedFeedback"></p>
+          <button class="secondary hidden" id="nextGenerated">Next Question →</button>
+        </div>
+      </div>
+      <div class="concept">
+        <h3>How does this relate to GenAI?</h3>
+        <p>
+          Generative AI can create new questions, examples and explanations
+          based on patterns it has learned. This offline demonstration
+          uses a randomized question bank to introduce the idea.
+        </p>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="page" id="quiz">
+      <div class="heading">
+        <span class="eyebrow">FINAL ACTIVITY</span>
+        <h2>🏆 AI Math Challenge</h2>
+        <p>Test what you have learned in the laboratory.</p>
+      </div>
+      <div class="card quiz-card">
+        <div class="quiz-top">
+          <span id="quizProgress">Question 1 of 5</span>
+          <span>⭐ <b id="quizPoints">0</b></span>
+        </div>
+        <div class="progress"><div id="progressFill"></div></div>
+        <h3 id="quizQuestion">Loading question...</h3>
+        <div id="quizOptions" class="quiz-options"></div>
+        <p id="quizFeedback" class="feedback"></p>
+        <button class="primary hidden" id="nextQuiz">Next Question →</button>
+        <div id="quizEnd" class="hidden quiz-end">
+          <h2>🎉 Challenge Complete!</h2>
+          <h3 id="finalScore"></h3>
+          <button class="primary" onclick="startQuiz()">Play Again</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>AI MATH LAB · Learn by exploring · Think like an AI scientist</footer>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
